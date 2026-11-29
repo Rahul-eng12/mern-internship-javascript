@@ -1,1 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body style="background:white; color:black;">
 
+<h2>Dark Mode Toggle</h2>
+
+<button onclick="toggleMode()">Change Mode</button>
+
+<script>
+function toggleMode() {
+    if (document.body.style.background === "black") {
+        document.body.style.background = "white";
+        document.body.style.color = "black";
+    } else {
+        document.body.style.background = "black";
+        document.body.style.color = "white";
+    }
+}
+</script>
+
+</body>
+</html>
