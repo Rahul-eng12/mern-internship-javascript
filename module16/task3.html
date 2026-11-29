@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Student Form</h2>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="text" id="college" placeholder="Enter College">
+
+    <script>
+        let name = document.getElementById("name");
+        let college = document.getElementById("college");
+
+        name.value = sessionStorage.getItem("name") || "";
+        college.value = sessionStorage.getItem("college") || "";
+
+        name.addEventListener("input", function() {
+            sessionStorage.setItem("name", name.value);
+        });
+
+        college.addEventListener("input", function() {
+            sessionStorage.setItem("college", college.value);
+        });
+    </script>
+</body>
+</html>
