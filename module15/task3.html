@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Button Event Delegation</h2>
+
+<div id="menu">
+    <button data-name="HTML">HTML</button>
+    <button data-name="CSS">CSS</button>
+    <button data-name="JavaScript">JavaScript</button>
+</div>
+
+<script>
+document.getElementById("menu")
+.addEventListener("click", (event) => {
+
+    const button = event.target.closest("button");
+
+    if (!button) return;
+
+    console.log("Clicked:", button.dataset.name);
+});
+</script>
+
+</body>
+</html>
