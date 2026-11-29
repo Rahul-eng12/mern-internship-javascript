@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Show / Hide Password</h2>
+
+<input type="password" id="pass" placeholder="Enter Password">
+
+<input type="checkbox" onclick="showPassword()">
+Show Password
+
+<script>
+function showPassword() {
+    let p = document.getElementById("pass");
+
+    if (p.type === "password") {
+        p.type = "text";
+    } else {
+        p.type = "password";
+    }
+}
+</script>
+
+</body>
+</html>
