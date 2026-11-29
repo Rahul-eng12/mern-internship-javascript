@@ -1,1 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Theme Selection</h2>
 
+    <button onclick="changeTheme('light')">Light</button>
+    <button onclick="changeTheme('dark')">Dark</button>
+
+    <script>
+        function changeTheme(theme) {
+            localStorage.setItem("theme", theme);
+            applyTheme();
+        }
+
+        function applyTheme() {
+            let theme = localStorage.getItem("theme") || "light";
+            document.body.style.backgroundColor =
+                theme === "dark" ? "black" : "white";
+            document.body.style.color =
+                theme === "dark" ? "white" : "black";
+        }
+
+        applyTheme();
+    </script>
+</body>
+</html>
