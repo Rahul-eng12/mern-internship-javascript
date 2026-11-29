@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-5">
+
+<h2 class="text-2xl font-bold mb-4">Products</h2>
+
+<div id="products" class="grid grid-cols-2 gap-4"></div>
+
+<script>
+const items = [
+    { name: "Laptop", price: 50000 },
+    { name: "Mobile", price: 20000 },
+    { name: "Headphones", price: 1500 }
+];
+
+const container = document.getElementById("products");
+
+items.forEach(item => {
+    const card = document.createElement("div");
+
+    card.className = "border p-4 rounded shadow";
+
+    card.innerHTML = `
+        <h3 class="font-bold">${item.name}</h3>
+        <p>Price: Rs.${item.price}</p>
+    `;
+
+    container.append(card);
+});
+</script>
+
+</body>
+</html>
