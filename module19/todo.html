@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To Do App</title>
+</head>
+<body>
+
+<h2>My Tasks</h2>
+
+<input type="text" id="taskInput" placeholder="New Task">
+<button onclick="addTask()">Add</button>
+
+<ul id="taskList"></ul>
+
+<p id="summary"></p>
+
+<script>
+let tasks = [];
+
+function addTask() {
+    let input = document.getElementById("taskInput");
+
+    if (input.value === "") return;
+
+    tasks.push({
+        title: input.value,
+        done: false
+    });
+
+    input.value = "";
+    displayTasks();
+}
+
+function displayTasks() {
+    let list = document.getElementById("taskList");
+    list.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+        let li = document.createElement("li");
+
+        let checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.done;
+
+        checkbox.onchange = () => {
+            task.done = checkbox.checked;
+            displayTasks();
+        };
+
+        li.append(checkbox, task.title);
+
+        let del = document.createElement("button");
+        del.textContent = "Delete";
+
+        del.onclick = () => {
+            tasks.splice(index, 1);
+            displayTasks();
+        };
+
+        li.append(del);
+        list.append(li);
+    });
+
+    let pending = tasks.filter(t => !t.done).length;
+    document.getElementById("summary").textContent =
+        "Pending tasks: " + pending;
+}
+</script>
+
+</body>
+</html>
